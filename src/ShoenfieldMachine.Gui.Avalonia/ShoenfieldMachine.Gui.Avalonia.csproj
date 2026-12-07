@@ -16,4 +16,8 @@
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ShoenfieldMachine\ShoenfieldMachine.csproj" />
+  </ItemGroup>
 </Project>

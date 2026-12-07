@@ -2,8 +2,59 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="using:ShoenfieldMachine.Gui.Avalonia"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ShoenfieldMachine.Gui.Avalonia.MainWindow"
+        x:DataType="local:MainWindow"
         Title="Shoenfield Machine">
-    Welcome to Avalonia!
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="300" />
+            <ColumnDefinition Width="4" />
+            <ColumnDefinition Width="*" MinWidth="300" />
+            <ColumnDefinition Width="4" />
+            <ColumnDefinition Width="*" MinWidth="300" />
+        </Grid.ColumnDefinitions>
+        
+        <Grid>
+            <GroupBox Header="Program">
+                <TextBox AcceptsReturn="True"
+                         AcceptsTab="True"
+                         MinLines="10"
+                         Text="{Binding ShoenfieldMachine.Program, Mode=TwoWay}" />
+            </GroupBox>
+        </Grid>
+        
+        <GridSplitter Grid.Column="1" />
+        
+        <Grid Grid.Column="2">
+            <GroupBox Header="Registers">
+                <ListBox ItemsSource="{Binding ShoenfieldMachine.Registers}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="8">
+                                <TextBlock Text="{Binding Key, StringFormat='R{0}:'}"
+                                           FontWeight="Bold" />
+                                <TextBlock Text="{Binding Value}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </GroupBox>
+        </Grid>
+        
+        <GridSplitter Grid.Column="3" />
+        
+        <Grid Grid.Column="4">
+            <GroupBox Header="Control" VerticalContentAlignment="Top">
+                <StackPanel>
+                    <TextBlock>Step delay (ms):</TextBlock>
+                    <NumericUpDown Minimum="0" />
+                    <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">Start</Button>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+    </Grid>
 </Window>
