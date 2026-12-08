@@ -1,21 +1,20 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
+using ShoenfieldMachine.Gui.Avalonia.ViewModels;
 
 namespace ShoenfieldMachine.Gui.Avalonia;
 
 public partial class MainWindow : Window
 {
-    public IShoenfieldMachine ShoenfieldMachine { get; }
+    public MainViewModel? ViewModel => DataContext as MainViewModel;
     
     public MainWindow()
     {
-        ShoenfieldMachine = new ShoenfieldMachine
-        {
-            Program = "INCREASE 1",
-        };
-        ShoenfieldMachine.Registers[0] = 5;
-        ShoenfieldMachine.Registers[1] = 10;
-        
         InitializeComponent();
-        DataContext = this;
+    }
+
+    private void AddRegister(object? sender, RoutedEventArgs e)
+    {
+        ViewModel.ShoenfieldMachine.Registers[(uint)ViewModel.ShoenfieldMachine.Registers.Count] = 0;
     }
 }

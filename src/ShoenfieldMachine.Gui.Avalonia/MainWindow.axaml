@@ -2,11 +2,15 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="using:ShoenfieldMachine.Gui.Avalonia"
+        xmlns:vm="using:ShoenfieldMachine.Gui.Avalonia.ViewModels"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="ShoenfieldMachine.Gui.Avalonia.MainWindow"
-        x:DataType="local:MainWindow"
+        x:DataType="vm:MainViewModel"
         Title="Shoenfield Machine">
+    
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
     
     <Grid>
         <Grid.ColumnDefinitions>
@@ -30,18 +34,52 @@
         
         <Grid Grid.Column="2">
             <GroupBox Header="Registers">
-                <ListBox ItemsSource="{Binding ShoenfieldMachine.Registers}">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <StackPanel Orientation="Horizontal"
-                                        Spacing="8">
-                                <TextBlock Text="{Binding Key, StringFormat='R{0}:'}"
-                                           FontWeight="Bold" />
-                                <TextBlock Text="{Binding Value}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <StackPanel Spacing="4">
+                    <Grid ColumnDefinitions="*, *"
+                          ColumnSpacing="4">
+                        <Button HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Click="AddRegister">
+                            Add
+                        </Button>
+                        <Button Grid.Column="1"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center">
+                            Clear
+                        </Button>
+                    </Grid>
+                    <ListBox ItemsSource="{Binding ShoenfieldMachine.RegistersView}"
+                             BorderThickness="1">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto, *, Auto, Auto"
+                                      ColumnSpacing="4"
+                                      HorizontalAlignment="Stretch">
+                                    <TextBlock Text="{Binding Key, StringFormat='R{0}:'}"
+                                               FontWeight="Bold"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding Value}"
+                                               VerticalAlignment="Center"/>
+                                    <Button Grid.Column="2"
+                                            VerticalAlignment="Center">
+                                        Edit
+                                    </Button>
+                                    <Button Grid.Column="3"
+                                            VerticalAlignment="Center">
+                                        Delete
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
             </GroupBox>
         </Grid>
         
@@ -51,7 +89,7 @@
             <GroupBox Header="Control" VerticalContentAlignment="Top">
                 <StackPanel>
                     <TextBlock>Step delay (ms):</TextBlock>
-                    <NumericUpDown Minimum="0" />
+                    <NumericUpDown Minimum="0" Value="{Binding DelayMs}" />
                     <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Center">Start</Button>
                 </StackPanel>
             </GroupBox>
